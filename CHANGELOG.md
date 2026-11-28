@@ -16,6 +16,10 @@ All notable changes. Versions follow [semantic versioning](https://semver.org/).
 ### Changed
 - The install card and settings quote the disk and memory needs of the model that is
   actually selected.
+- The release zip now holds a single top-level `on-device-dictation/` folder
+  (`on-device-dictation/dist/manifest.json` with the built files next to it), as the
+  LearnHarness community plugin catalog requires. Extract it straight into the
+  plugins directory. The 0.2.0 zip was re-uploaded with this layout.
 
 ## 0.2.0 — 2026-11-14
 

@@ -47,9 +47,12 @@ works offline.
    <plugins directory>/on-device-dictation/dist/manifest.json
    ```
 
-   "Extract All" on the downloaded file does this, because the folder is named after
-   the zip. If you end up with a different folder name or an extra nesting level, fix
-   it so the path above exists — otherwise LearnHarness reports
+   The zip already contains the `on-device-dictation` folder, so extract it straight
+   into the plugins directory. (Windows "Extract All" suggests a new folder named after
+   the zip — remove that last part of the path, or you get
+   `on-device-dictation/on-device-dictation/`.) If you end up with a different folder
+   name or an extra nesting level, fix it so the path above exists — otherwise
+   LearnHarness reports
    *"Missing plugin build: expected dist/manifest.json"*.
 4. Choose **Refresh** and enable **On-device dictation**.
 5. Press **Dictate** as usual. The first time, a dialog explains the one-time download
