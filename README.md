@@ -1,7 +1,7 @@
 # On-device dictation for LearnHarness
 
 [![CI](https://github.com/MichaelOlea/learnharness-on-device-dictation/actions/workflows/ci.yml/badge.svg)](https://github.com/MichaelOlea/learnharness-on-device-dictation/actions/workflows/ci.yml)
-![LearnHarness 0.6.1](https://img.shields.io/badge/LearnHarness-0.6.1-555)
+![Tested with LearnHarness 0.6.1 and 0.8.0](https://img.shields.io/badge/LearnHarness-0.6.1%20%7C%200.8.0-555)
 ![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)
 ![Made 100% with AI](https://img.shields.io/badge/made%20100%25%20with-AI-8A2BE2)
 
@@ -38,9 +38,26 @@ works offline.
 
 ## Install
 
-1. Download **`on-device-dictation.zip`** from the
-   [latest release](https://github.com/MichaelOlea/learnharness-on-device-dictation/releases/latest).
-2. In LearnHarness open **Settings → Community plugins** and note the plugins directory.
+### From the in-app catalog (LearnHarness 0.8.0 and newer)
+
+1. In LearnHarness open **Settings → Community plugins**. Community plugins start
+   switched off in 0.8.0, so choose **Exit restricted mode** first.
+2. Under **Community catalog** choose **Browse**, open **On-device dictation** and
+   choose **Install**.
+3. The plugin is installed switched off. Enable **On-device dictation** under
+   **Installed plugins**, then continue with [First use](#first-use).
+
+### By hand (LearnHarness 0.6.1 and newer)
+
+1. Download the plugin's `.zip` file from the
+   [latest release](https://github.com/MichaelOlea/learnharness-on-device-dictation/releases/latest)
+   (`on-device-dictation.zip`; the v0.2.0 release names it
+   `on-device-dictation-community-plugin.zip`). Do not use GitHub's "Source code"
+   archives.
+2. In LearnHarness open **Settings → Community plugins** and find the plugins directory.
+   On 0.8.0, choose **Exit restricted mode** first, then use the folder button next to
+   **Installed plugins** (in browser mode, it is the `plugins/` folder inside your
+   LearnHarness data folder). On 0.6.1 and 0.7.0 the path is shown on that page.
 3. Extract the zip into that directory so the result is
 
    ```
@@ -54,24 +71,32 @@ works offline.
    name or an extra nesting level, fix it so the path above exists — otherwise
    LearnHarness reports
    *"Missing plugin build: expected dist/manifest.json"*.
-4. Choose **Refresh** and enable **On-device dictation**.
-5. Press **Dictate** as usual. The first time, a dialog explains the one-time download
-   and starts it only when you choose **Download and install**:
+4. Under **Installed plugins** choose **Refresh** and enable **On-device dictation**.
 
-   | What | Size | From |
-   | --- | --- | --- |
-   | Speech engine (sherpa-onnx + ONNX Runtime, for your platform) | 8–14 MB | registry.npmjs.org |
-   | Nemotron 3.5 ASR model, compact (8-bit) | 475 MB | github.com (k2-fsa/sherpa-onnx releases) |
+### First use
 
-   Both are checked against pinned checksums. Unpacking takes about a minute; installing
-   needs ~1.2 GB of free disk (0.7 GB afterwards). Then press **Dictate** again.
+Press **Dictate** as usual. The first time, a dialog explains the one-time download and
+starts it only when you choose **Download and install**:
 
-   The compact model is the default and suits most computers. A full-precision version
-   of the same model (2.59 GB, from huggingface.co) can be chosen later in the settings;
-   see [Settings](#settings).
+| What | Size | From |
+| --- | --- | --- |
+| Speech engine (sherpa-onnx + ONNX Runtime, for your platform) | 8–14 MB | registry.npmjs.org |
+| Nemotron 3.5 ASR model, compact (8-bit) | 475 MB | github.com (k2-fsa/sherpa-onnx releases) |
 
-**Updating:** replace only `dist/`, then restart LearnHarness. Downloads and settings
-live in the sibling `data/` folder and are kept.
+Both are checked against pinned checksums. Unpacking takes about a minute; installing
+needs ~1.2 GB of free disk (0.7 GB afterwards). Then press **Dictate** again.
+
+The compact model is the default and suits most computers. A full-precision version
+of the same model (2.59 GB, from huggingface.co) can be chosen later in the settings;
+see [Settings](#settings).
+
+### Updating
+
+- **Installed from the catalog:** disable the plugin, choose **Update** for it in
+  **Browse**, restart LearnHarness, then enable it again.
+- **Installed by hand:** replace only `dist/`, then restart LearnHarness.
+
+Either way, downloads and settings live in the sibling `data/` folder and are kept.
 
 ## Using it
 
@@ -80,9 +105,9 @@ press **Stop**; **Esc** cancels. As with the built-in engine, the text appears w
 stop, in the composer or the question field LearnHarness would have used. Every place
 LearnHarness offers dictation shares the same connection, so all of them are covered.
 
-You can leave **Settings → Dictation → Deepgram** empty. The **Language** chosen there
-is still honoured: it is mapped to the closest of the model's 40 locales, and languages
-the model does not cover are detected automatically.
+You can leave the Deepgram key in **Settings → Providers → Dictation** empty. The
+**Language** chosen there is still honoured: it is mapped to the closest of the model's
+40 locales, and languages the model does not cover are detected automatically.
 
 Differences from Deepgram you may notice:
 
@@ -114,10 +139,14 @@ Open **Settings → On-device dictation**.
 
 ## Requirements
 
-- **LearnHarness 0.6.1.** The replacement relies on how this version talks to Deepgram
-  (see [How it works](#how-it-works)). After a LearnHarness update, check for a plugin
-  update if Dictate misbehaves — or switch the replacement off to get the original
-  behaviour back.
+- **LearnHarness 0.6.1 or newer; tested with 0.6.1 and 0.8.0.** The replacement relies
+  on how the app talks to Deepgram (see [How it works](#how-it-works)), which is the
+  same in both. LearnHarness's development version already changes how dictation
+  works, so a later LearnHarness release may need a plugin update. If Dictate
+  misbehaves after a LearnHarness update, check for a plugin update, or switch the
+  replacement off to get the original behaviour back.
+- On LearnHarness 0.8.0 and newer, community plugins run only outside restricted mode
+  (**Settings → Community plugins → Exit restricted mode**).
 - Windows x64/Arm64; Linux x64 (glibc 2.32+) or Arm64; macOS 14+ on Apple silicon or
   macOS 15+ on Intel.
 - **macOS also needs [Node.js](https://nodejs.org) installed.** LearnHarness's signed
@@ -146,6 +175,8 @@ precision), and only when you ask for them.
 | --- | --- |
 | Linux x64, the owner's own computer | Works (reported by the owner) |
 | Linux x64, LearnHarness 0.6.1 run from source, real Dictate button, real model, Chromium with a WAV file as microphone | Automated tests pass (`tests/e2e/app.e2e.ts`) |
+| Linux x64, LearnHarness 0.8.0 run from source, same setup (2026-12-08) | Automated tests pass for the released v0.2.0 and for 0.3.0 (`tests/e2e/app.e2e.ts`) |
+| In-app catalog, LearnHarness 0.8.0 | The listed v0.2.0 package passes LearnHarness 0.8.0's own package checks; installing it with **Browse** in the app has not been tried yet |
 | Linux x64, real model and installer | Automated tests pass (`tests/e2e/real.e2e.ts`, `tests/e2e/browser.e2e.ts`) |
 | Unit and integration tests (85) | Pass in CI |
 | Full-precision model, on any system | **Not tested yet** with the real files — its installer path is covered only by tests with small stand-in files |
@@ -154,9 +185,12 @@ precision), and only when you ask for them.
 ## Troubleshooting
 
 - **"Missing plugin build: expected dist/manifest.json"** — the folder is nested or
-  misnamed; see [Install](#install) step 3.
+  misnamed; see [Install by hand](#by-hand-learnharness-061-and-newer) step 3.
 - **Dictate shows "Dictation needs a Deepgram key"** — the plugin is not enabled, or
   *Replace built-in dictation* is off.
+- **After updating LearnHarness to 0.8.0, Dictate asks for a Deepgram key again** —
+  0.8.0 switches community plugins off (restricted mode). Open **Settings → Community
+  plugins** and choose **Exit restricted mode**; plugins you had enabled resume.
 - **macOS: "only loads native libraries signed by its own publisher"** — install Node.js.
 - **Windows: "The specified module could not be found"** — install the current Microsoft
   Visual C++ Redistributable.
@@ -181,9 +215,9 @@ takes Deepgram's place at the two points where the app's window talks to it
 
 Every other request and socket in the app is passed through untouched, and the
 replacement removes itself when the plugin is disabled. This is an intervention in the
-app's internals rather than a supported extension point: it was built against and
-tested with LearnHarness 0.6.1, and refuses to step in (with a message) if the audio
-format it sees is not the one it knows.
+app's internals rather than a supported extension point: it was built against
+LearnHarness 0.6.1 and tested with 0.6.1 and 0.8.0, and refuses to step in (with a
+message) if the audio format it sees is not the one it knows.
 
 ```
 LearnHarness Dictate → mic → 16 kHz PCM → [local stand-in for the Deepgram socket]
