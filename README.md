@@ -4,6 +4,17 @@
 ![LearnHarness 0.6.1](https://img.shields.io/badge/LearnHarness-0.6.1-555)
 ![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)
 ![Made 100% with AI](https://img.shields.io/badge/made%20100%25%20with-AI-8A2BE2)
+![Status: deprecated](https://img.shields.io/badge/status-deprecated-red)
+
+> [!WARNING]
+> **This plugin is deprecated and no longer maintained.**
+>
+> Since LearnHarness 0.9.0, on-device dictation is built into the app. Open
+> **Settings → Providers → Dictation** and choose **Parakeet (on-device)**, or one of the
+> other providers listed there. You don't need this plugin.
+>
+> The repository is archived (read-only) and stays available, so anyone still using an
+> older version of LearnHarness can keep downloading and using the existing releases.
 
 A [LearnHarness](https://github.com/amosblomqvist/learnharness) plugin that makes the
 app's own **Dictate** button transcribe your speech **on your computer** instead of
